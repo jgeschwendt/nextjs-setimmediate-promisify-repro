@@ -23,6 +23,5 @@ jobs:
 
       - run: pnpm install
 
-      - name: Run tests (expected to fail - bug reproduction)
+      - name: Run tests
         run: pnpm test
-        continue-on-error: true

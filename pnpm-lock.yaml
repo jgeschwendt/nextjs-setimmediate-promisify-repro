@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  next@16.1.1:
+    hash: 4fc1d32530ceff0ba87756acd091851d57a5bc23d16ebc8ee9b0508a394b1ccb
+    path: patches/next@16.1.1.patch
+
 importers:
 
   .:
@@ -16,7 +21,7 @@ importers:
         version: 19.2.7
       next:
         specifier: ^16.1.1
-        version: 16.1.1(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        version: 16.1.1(patch_hash=4fc1d32530ceff0ba87756acd091851d57a5bc23d16ebc8ee9b0508a394b1ccb)(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react:
         specifier: ^19.2.3
         version: 19.2.3
@@ -3040,7 +3045,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  next@16.1.1(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+  next@16.1.1(patch_hash=4fc1d32530ceff0ba87756acd091851d57a5bc23d16ebc8ee9b0508a394b1ccb)(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
     dependencies:
       '@next/env': 16.1.1
       '@swc/helpers': 0.5.15

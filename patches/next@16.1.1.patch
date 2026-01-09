@@ -1,0 +1,46 @@
+diff --git a/dist/esm/server/node-environment-extensions/fast-set-immediate.external.js b/dist/esm/server/node-environment-extensions/fast-set-immediate.external.js
+index 680072c21f84af3bc3792d87d364cf5889be2e2b..9bd6c58032c293ab42101da8ab5ae38019929760 100644
+--- a/dist/esm/server/node-environment-extensions/fast-set-immediate.external.js
++++ b/dist/esm/server/node-environment-extensions/fast-set-immediate.external.js
+@@ -14,6 +14,7 @@ let currentExecution = null;
+ const originalSetImmediate = globalThis.setImmediate;
+ const originalClearImmediate = globalThis.clearImmediate;
+ const originalNextTick = process.nextTick;
++const originalSetImmediatePromisify = originalSetImmediate[promisify.custom];
+ export { originalSetImmediate as unpatchedSetImmediate };
+ function install() {
+     if (process.env.NEXT_RUNTIME === 'edge') {
+@@ -484,9 +485,7 @@ function patchedSetImmediate() {
+ }
+ function patchedSetImmediatePromise(value, options) {
+     if (currentExecution === null) {
+-        const originalPromisify = // @ts-expect-error: the types for `promisify.custom` are strange
+-        originalSetImmediate[promisify.custom];
+-        return originalPromisify(value, options);
++        return originalSetImmediatePromisify(value, options);
+     }
+     return new Promise((resolve, reject)=>{
+         // The abort signal makes the promise reject.
+diff --git a/dist/server/node-environment-extensions/fast-set-immediate.external.js b/dist/server/node-environment-extensions/fast-set-immediate.external.js
+index 24244b34411bd449a42bb422d2dff8d18e9bf17c..57e0d8d86fbfc416ab5b7bd3f90e9809c588d287 100644
+--- a/dist/server/node-environment-extensions/fast-set-immediate.external.js
++++ b/dist/server/node-environment-extensions/fast-set-immediate.external.js
+@@ -40,6 +40,7 @@ let currentExecution = null;
+ const originalSetImmediate = globalThis.setImmediate;
+ const originalClearImmediate = globalThis.clearImmediate;
+ const originalNextTick = process.nextTick;
++const originalSetImmediatePromisify = originalSetImmediate[_nodeutil.promisify.custom];
+ function install() {
+     if (process.env.NEXT_RUNTIME === 'edge') {
+         // Nothing to patch. The exported functions all error if used in the edge runtime,
+@@ -442,9 +443,7 @@ function patchedSetImmediate() {
+ }
+ function patchedSetImmediatePromise(value, options) {
+     if (currentExecution === null) {
+-        const originalPromisify = // @ts-expect-error: the types for `promisify.custom` are strange
+-        originalSetImmediate[_nodeutil.promisify.custom];
+-        return originalPromisify(value, options);
++        return originalSetImmediatePromisify(value, options);
+     }
+     return new Promise((resolve, reject)=>{
+         // The abort signal makes the promise reject.
